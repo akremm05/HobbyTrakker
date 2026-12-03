@@ -1,0 +1,60 @@
+import json
+import functions
+
+running = False
+startupChoice = 0
+
+#LOAD saved collection pending
+
+while startupChoice not in (1,2):
+  print("\nWelcome to the Hobby Trakker!\n1. Start\n2. Quit")
+  try:
+    startupChoice = int(input("\nInsert 1 to Start or 2 to Quit: "))
+  except ValueError:
+    print("\nPlease enter either 1 or 2!")
+
+if startupChoice == 1:
+  running = True
+  while running == True:
+    print("\nSelect a category:\n1. Games\n2. Media\n3. Books\n4. Exit")
+
+    try:
+      category = int(input("\nWhat category will you be checking out now?\nInput the assigned number for the respective category: "))
+    except ValueError:
+      print("Please pick a valid option (1,2,3,4)!")
+      continue
+
+    if category == 4:
+      running = False
+
+    elif category in (1, 2, 3):
+      inCategory = True
+      while inCategory == True:
+        print("\n1. Add Entry\n2. Edit Entry\n3. View Entry\n4. Delete Entry\n5. Back to Main Menu")
+
+        try:
+          action = int(input("\nInput the assigned number for the respective action: "))
+        except ValueError:
+          print("Please pick a valid option (1,2,3,4,5)!")
+          continue
+
+        if action == 1:
+          functions.addEntry(category)
+        elif action == 2:
+          functions.editEntry(category)
+        elif action == 3:
+          functions.viewList(category)
+        elif action == 4:
+          functions.delEntry(category)
+        elif action == 5:
+          inCategory = False
+        else:
+          print("Invalid option!")
+    else:
+      print("Invalid category!")
+
+elif startupChoice == 2:
+  print("Shutting Down :>")
+
+else:
+  print("Invalid Option!")
