@@ -1,15 +1,27 @@
 import json
 import functions
 
+collection = {
+  "Games": [],
+  "Media": [],
+  "Books": []
+}
+
+categories = {
+  1: "Games",
+  2: "Media",
+  3: "Books"
+}
+
 running = False
 startupChoice = 0
 
 #LOAD saved collection pending
 
 while startupChoice not in (1,2):
-  print("\nWelcome to the Hobby Trakker!\n1. Start\n2. Quit")
+  print("\nWelcome to the Hobby Trakker!\n1. Start\n2. Exit")
   try:
-    startupChoice = int(input("\nInsert 1 to Start or 2 to Quit: "))
+    startupChoice = int(input("\nInput 1 to Start or 2 to Quit: "))
   except ValueError:
     print("\nPlease enter either 1 or 2!")
 
@@ -28,6 +40,8 @@ if startupChoice == 1:
       running = False
 
     elif category in (1, 2, 3):
+      categoryName = categories[category]
+
       inCategory = True
       while inCategory == True:
         print("\n1. Add Entry\n2. Edit Entry\n3. View Entry\n4. Delete Entry\n5. Back to Main Menu")
@@ -39,13 +53,13 @@ if startupChoice == 1:
           continue
 
         if action == 1:
-          functions.addEntry(category)
+          functions.addEntry(categoryName, collection)
         elif action == 2:
-          functions.editEntry(category)
+          functions.editEntry(categoryName, collection)
         elif action == 3:
-          functions.viewList(category)
+          functions.viewList(categoryName, collection)
         elif action == 4:
-          functions.delEntry(category)
+          functions.delEntry(categoryName, collection)
         elif action == 5:
           inCategory = False
         else:
