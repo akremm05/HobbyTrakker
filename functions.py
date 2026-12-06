@@ -1,3 +1,5 @@
+import json
+
 statuses = {
   1: "Planned",
   2: "In Progress",
@@ -6,14 +8,14 @@ statuses = {
 
 #Function to add an entry
 def addEntry(categoryName, collection):
-  title = input("Enter title: ")
+  title = input("\nEnter title: ")
 
-  print("1. Planned\n2. In Progress\n3. Completed")
+  print("\n1. Planning\n2. In Progress\n3. Completed")
 
   try:
-    statusChoice = int(input("Input the assigned number for the respective status: "))
+    statusChoice = int(input("\nInput the assigned number for the respective status: "))
   except ValueError:
-    print("Please pick a valid option (1,2,3)!")
+    print("\nPlease pick a valid option (1,2,3)!")
     return
 
   if statusChoice in (1, 2, 3):
@@ -27,16 +29,55 @@ def addEntry(categoryName, collection):
     }
 
     collection[categoryName].append(entry)
-    print(collection)
+
+    with open("collection.json", "w") as file:
+      json.dump(collection, file, indent=4)
+
     print("Entry added succesfully!")
 
   else:
     print("Invalid Status!")
-    pass
 
 #Function to edit existing entries
 def editEntry(categoryName, collection):
-  pass
+  if len(collection[categoryName]) == 0:
+    print("\nNo entries found ¯\_(ツ)_/¯")
+    return
+
+  else:
+    for number, entry in enumerate(collection[categoryName], start=1):
+      print(f"{number}. {entry["Title"]}")
+
+  print("\nSelect the entry you would like to edit!")
+
+  try:
+    entryNumber = int(input("\nInput the entry number: "))
+  except ValueError:
+    print("\nThat's not a valid entry number cheeky boy!")
+    return
+
+  if 1 <= entryNumber <= len(collection[categoryName]):
+    selectedEntry = collection[categoryName][entryNumber - 1]
+    print(selectedEntry["Title"])
+  else:
+    print("\nInvalid entry number!")
+    return
+
+  print("\nWhat would you like to edit?\n1. Title\n2. Status\n3. Rating")
+
+  try:
+    editChoice = int(input("\nInput the assigned number for the respective choice: "))
+  except ValueError:
+    print("\nPlease pick a valid option (1,2,3)!")
+    return
+
+  if editChoice == 1:
+    newTitle = input("Input updated title: ")
+    selectedEntry["Title"] = newTitle
+
+  elif editChoice == 2:
+    pass
+
 
 #Function to view existing list in respetive category
 def viewList(categoryName, collection):

@@ -1,0 +1,38 @@
+{
+    "Games": [
+        {
+            "Title": "Cyberpunk 2077",
+            "Category": "Games",
+            "Status": "Completed",
+            "Rating": null
+        },
+        {
+            "Title": "MineCraft",
+            "Category": "Games",
+            "Status": "In Progress",
+            "Rating": null
+        },
+        {
+            "Title": "Red Dead Redemption 2",
+            "Category": "Games",
+            "Status": "Completed",
+            "Rating": null
+        }
+    ],
+    "Media": [
+        {
+            "Title": "Red Dead Redemption 2",
+            "Category": "Media",
+            "Status": "Completed",
+            "Rating": null
+        }
+    ],
+    "Books": [
+        {
+            "Title": "Red Rising",
+            "Category": "Books",
+            "Status": "Completed",
+            "Rating": null
+        }
+    ]
+}

@@ -1,11 +1,15 @@
 import json
 import functions
 
-collection = {
-  "Games": [],
-  "Media": [],
-  "Books": []
-}
+try:
+  with open("collection.json", "r") as file:
+    collection = json.load(file)
+except FileNotFoundError:
+  collection = {
+    "Games": [],
+    "Media": [],
+    "Books": []
+  }
 
 categories = {
   1: "Games",
@@ -15,8 +19,6 @@ categories = {
 
 running = False
 startupChoice = 0
-
-#LOAD saved collection pending
 
 while startupChoice not in (1,2):
   print("\nWelcome to the Hobby Trakker!\n1. Start\n2. Exit")
@@ -31,12 +33,13 @@ if startupChoice == 1:
     print("\nSelect a category:\n1. Games\n2. Media\n3. Books\n4. Exit")
 
     try:
-      category = int(input("\nWhat category will you be checking out now?\nInput the assigned number for the respective category: "))
+      category = int(input("\nInput the assigned number for the respective category: "))
     except ValueError:
       print("Please pick a valid option (1,2,3,4)!")
       continue
 
     if category == 4:
+      print("\nShutting Down :>")
       running = False
 
     elif category in (1, 2, 3):
@@ -44,6 +47,7 @@ if startupChoice == 1:
 
       inCategory = True
       while inCategory == True:
+        print(f"{categoryName} Menu")
         print("\n1. Add Entry\n2. Edit Entry\n3. View Entry\n4. Delete Entry\n5. Back to Main Menu")
 
         try:
@@ -68,7 +72,7 @@ if startupChoice == 1:
       print("Invalid category!")
 
 elif startupChoice == 2:
-  print("Shutting Down :>")
+  print("\nShutting Down :>")
 
 else:
-  print("Invalid Option!")
+  print("\nInvalid Option!")
