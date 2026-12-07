@@ -4,27 +4,27 @@
             "Title": "Cyberpunk 2077",
             "Category": "Games",
             "Status": "Completed",
-            "Rating": null
+            "Rating": 10
         },
         {
             "Title": "MineCraft",
             "Category": "Games",
             "Status": "In Progress",
-            "Rating": null
+            "Rating": 9
         },
         {
             "Title": "Red Dead Redemption 2",
             "Category": "Games",
             "Status": "Completed",
-            "Rating": null
+            "Rating": 10
         }
     ],
     "Media": [
         {
-            "Title": "Red Dead Redemption 2",
+            "Title": "Deadly Class",
             "Category": "Media",
             "Status": "Completed",
-            "Rating": null
+            "Rating": 7
         }
     ],
     "Books": [

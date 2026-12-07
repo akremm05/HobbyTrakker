@@ -1,7 +1,7 @@
 import json
 
 statuses = {
-  1: "Planned",
+  1: "Planning",
   2: "In Progress",
   3: "Completed"
 }
@@ -25,7 +25,7 @@ def addEntry(categoryName, collection):
       "Title": title,
       "Category": categoryName,
       "Status": status,
-      "Rating": None
+      "Rating": 0
     }
 
     collection[categoryName].append(entry)
@@ -76,7 +76,43 @@ def editEntry(categoryName, collection):
     selectedEntry["Title"] = newTitle
 
   elif editChoice == 2:
-    pass
+    print("\n1. Planning\n2. In Progress\n3. Completed")
+
+    try:
+      statusChoice = int(input("\nInput the assigned number for the updated status: "))
+    except ValueError:
+      print("\nPlease pick a valid option (1,2,3)!")
+      return
+
+    if statusChoice in (1, 2, 3):
+      newStatus = statuses[statusChoice]
+    else:
+      print("\nInvalid status!")
+      return
+
+    selectedEntry["Status"] = newStatus
+
+  elif editChoice == 3:
+    try:
+      rating = int(input("\nRate it from 1 to 10: "))
+    except ValueError:
+      print("\nThats not a valid rating!")
+      return
+
+    if 1 <= rating <= 10:
+      selectedEntry["Rating"] = rating
+    else:
+      print("\nInvalid Rating!")
+      return
+
+  else:
+    print("Invalid option!")
+    return
+
+  with open("collection.json", "w") as file:
+    json.dump(collection, file, indent=4)
+
+  print("Entry updated successfully!")
 
 
 #Function to view existing list in respetive category
