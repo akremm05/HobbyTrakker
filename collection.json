@@ -17,6 +17,12 @@
             "Category": "Games",
             "Status": "Completed",
             "Rating": 10
+        },
+        {
+            "Title": "Stranger than Heaven",
+            "Category": "Games",
+            "Status": "Planning",
+            "Rating": 0
         }
     ],
     "Media": [
