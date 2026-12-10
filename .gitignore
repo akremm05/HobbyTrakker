@@ -1,0 +1,18 @@
+# Personal collection data
+collection.json
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+
+# Build and executable files
+build/
+dist/
+*.spec
+
+# Editor files
+.vscode/
